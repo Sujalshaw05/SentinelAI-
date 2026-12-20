@@ -1,0 +1,6 @@
+{
+  "name": "SentinelAI",
+  "description": "AI-powered cybersecurity threat detection platform combining supervised threat classification, Isolation Forest anomaly detection, PostgreSQL analytics, Plotly visualizations, and AI-guided incident remediation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

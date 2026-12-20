@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "SentinelAI FastAPI Validation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection matching the full SentinelAI Python + FastAPI backend routes."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Register Analyst",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"analyst@company.com\",\n  \"password\": \"ChangeThisPassword123!\",\n  \"displayName\": \"SOC Analyst\"\n}"
+        }
+      }
+    },
+    {
+      "name": "OAuth2 Token Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/token",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "username", "value": "analyst@company.com" },
+            { "key": "password", "value": "ChangeThisPassword123!" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/dashboard/summary"
+      }
+    },
+    {
+      "name": "Analyze Single Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/events/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceType\": \"auth\",\n  \"sourceIp\": \"185.220.101.44\",\n  \"destinationIp\": \"10.0.1.14\",\n  \"destinationPort\": 22,\n  \"protocol\": \"SSH\",\n  \"bytesTransferred\": 5200,\n  \"packetCount\": 68,\n  \"durationMs\": 2600,\n  \"username\": \"root\",\n  \"hostname\": \"bastion-sg-01\",\n  \"eventAction\": \"ssh_auth_failed\",\n  \"failedAttempts\": 24,\n  \"rawLog\": \"Failed password for root brute force lockout\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List Incidents",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/incidents"
+      }
+    },
+    {
+      "name": "Explain Incident with Ollama",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/incidents/1/analyze"
+      }
+    },
+    {
+      "name": "Retrain Hybrid Pipeline",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/models/retrain",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"contaminationRate\": 0.18 }"
+        }
+      }
+    }
+  ]
+}
